@@ -35,7 +35,7 @@ const titleId = `${sport.slug}-title`;
       <button class="carousel-button" type="button" data-carousel-next aria-label={`Next ${sport.title} photos`} aria-controls={trackId}><span aria-hidden="true"><Icon name="right" /></span></button>
     </div>
   </div>
-  <ul class="sport-strip" style={`--widest:${widest}`} id={trackId} tabindex="0" aria-label={`${sport.title} photographs`} data-carousel-track>
+  <ul class="sport-strip" style={`--widest:${widest}`} id={trackId} aria-label={`${sport.title} photographs`} data-carousel-track>
     {sport.photos.map((photo, i) => {
       const ratio = photo.src.width / photo.src.height;
       const opensEvent = manyEvents && photo.event !== sport.photos[i - 1]?.event;

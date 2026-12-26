@@ -157,6 +157,17 @@ document.querySelectorAll('[data-carousel]').forEach(root => {
   const behavior = () => (reducedMotion.matches ? 'auto' : 'smooth');
   prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: behavior() }));
   next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: behavior() }));
+  // Keyboard users: bring the whole focused photo into the strip, not just its edge.
+  track.addEventListener('focusin', event => {
+    if (event.target !== track && event.target.matches(':focus-visible')) {
+      const box = event.target.getBoundingClientRect();
+      const view = track.getBoundingClientRect();
+      // Line up with a snap point; anything else gets pulled back by the strip's snapping.
+      if (box.left < view.left || box.right > view.right) {
+        event.target.scrollIntoView({ block: 'nearest', inline: 'start', behavior: 'instant' });
+      }
+    }
+  });
   track.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
   update();

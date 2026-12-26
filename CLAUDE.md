@@ -78,6 +78,8 @@ Studio: Frame OF Love, wedding photography & films, Coimbatore. Founder: Arjun A
   line markings of its playing surface (`.surface-*` in `global.css`, drawings in `CourtLines.astro`). Photos sit in one strip
   at a shared height, never cropped, and open in the same lightbox. Headings use Archivo (loaded only on this page through
   BaseLayout's `head` slot). WhatsApp buttons carry a sports message. No prices, no player names.
+  Checked against WCAG 2.2 AA on 2026-12-26 (axe, contrast over the hero photo, keyboard, 320 px to 1440 px). The hero shades
+  in `.pf-hero::after` are what keep the menu and title readable over the sun: re-measure if the photo or shades change.
   Source: Drive folder "Sports Photography" (392 photos, 7 reels). Credits come from Arjun's résumé in that folder.
   The three "ChatGPT Image" files in Ruby CRICKET/Match photo are AI-made: never use them as his photography.
 - **Legal page**: Terms & Conditions (13 sections) + Privacy Policy (10 sections, effective 20 Oct 2026), copied word for word
@@ -101,7 +103,8 @@ Studio: Frame OF Love, wedding photography & films, Coimbatore. Founder: Arjun A
 5. Play Frames, to confirm with Arjun: he may publish the league and team photos; `SPORTS_INSTAGRAM` in `site.ts`
    (instagram.com/play_frame, from his résumé) is right; the name of the motorsport event (shown as "Race weekend").
 6. Play Frames reels (7 files, 23 to 57 MB) are not on the site. Best route: upload to YouTube and link them.
-7. All 2026-10-19/20 work is committed and pushed (latest: "Fix extra spaces and legal"). Check the live site and the
+7. Home page hero: the white menu measures as low as 2:1 contrast over bright photos (target 4.5:1). Needs a darker top shade.
+8. All 2026-10-19/20 work is committed and pushed (latest: "Fix extra spaces and legal"). Check the live site and the
    Actions tab if anything looks off.
 
 ## Working notes for Claude
