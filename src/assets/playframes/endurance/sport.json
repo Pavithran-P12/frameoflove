@@ -1,4 +1,6 @@
 {
   "title": "Endurance",
-  "order": 7
+  "order": 7,
+  "tile": "the-yoddha-race/02.jpg",
+  "tileFocus": "50% 40%"
 }

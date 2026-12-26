@@ -1,4 +1,6 @@
 {
   "title": "Hockey",
-  "order": 2
+  "order": 2,
+  "tile": "hockey-india-league/02.jpg",
+  "tileFocus": "40% 80%"
 }

@@ -1,4 +1,6 @@
 {
   "title": "Motorsport",
-  "order": 5
+  "order": 5,
+  "tile": "race-weekend/03.jpg",
+  "tileFocus": "58% 50%"
 }

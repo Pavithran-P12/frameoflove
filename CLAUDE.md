@@ -78,6 +78,8 @@ Studio: Frame OF Love, wedding photography & films, Coimbatore. Founder: Arjun A
   line markings of its playing surface (`.surface-*` in `global.css`, drawings in `CourtLines.astro`). Photos sit in one strip
   at a shared height, never cropped, and open in the same lightbox. Headings use Archivo (loaded only on this page through
   BaseLayout's `head` slot). WhatsApp buttons carry a sports message. No prices, no player names.
+  The jump tiles under the hero are photos with a name tab in the surface colour (rows of 2-3-2 on phones); the user found
+  the earlier plain court-drawing tiles clumsy. `tile` / `tileFocus` in `sport.json` choose each photo and its crop.
   Checked against WCAG 2.2 AA on 2026-12-26 (axe, contrast over the hero photo, keyboard, 320 px to 1440 px). The hero shades
   in `.pf-hero::after` are what keep the menu and title readable over the sun: re-measure if the photo or shades change.
   Source: Drive folder "Sports Photography" (392 photos, 7 reels). Credits come from Arjun's résumé in that folder.
@@ -105,7 +107,7 @@ Studio: Frame OF Love, wedding photography & films, Coimbatore. Founder: Arjun A
 6. Play Frames reels (7 files, 23 to 57 MB) are not on the site. Best route: upload to YouTube and link them.
 7. ~~Home page hero contrast~~ Fixed 2026-12-26: `.hero::after` shades the menu on every slide; slides marked `shade` in `Hero.astro`
    (3 strong, 4 soft) also darken behind the headline. If a hero photo changes, set `shade` again and re-measure.
-8. All 2026-10-19/20 work is committed and pushed (latest: "Fix extra spaces and legal"). Check the live site and the
+8. Everything up to "Home hero: shade behind the headline" is live (checked 2026-12-26). Check the live site and the
    Actions tab if anything looks off.
 
 ## Working notes for Claude

@@ -1,4 +1,6 @@
 {
   "title": "Tennis",
-  "order": 3
+  "order": 3,
+  "tile": "tennis-premier-league/02.jpg",
+  "tileFocus": "32% 50%"
 }

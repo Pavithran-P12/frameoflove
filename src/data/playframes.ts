@@ -6,6 +6,10 @@ import { byFileName, titleFromFolder } from './albums';
 interface SportInfo {
   title?: string;
   order?: number;
+  /** Photo for the sport's tile at the top of the page, as "event-folder/01.jpg". Defaults to the first photo. */
+  tile?: string;
+  /** Part of the tile photo to keep in view, e.g. "40% 60%". */
+  tileFocus?: string;
 }
 
 interface EventInfo {
@@ -29,6 +33,7 @@ export interface Sport {
   title: string;
   events: { title: string; detail?: string }[];
   photos: SportPhoto[];
+  tile: { src: ImageMetadata; focus: string };
 }
 
 const images = import.meta.glob<{ default: ImageMetadata }>(
@@ -63,10 +68,13 @@ export function getSports(): Sport[] {
         })
         .sort(byOrder);
 
+      const tile = images[`../assets/playframes/${slug}/${info.tile}`]?.default ?? events[0].photos[0].src;
+
       return {
         slug,
         title,
         order: info.order,
+        tile: { src: tile, focus: info.tileFocus ?? '50% 50%' },
         events: events.map((event) => ({ title: event.title, detail: event.detail })),
         photos: events.flatMap((event) =>
           event.photos.map((photo) => ({

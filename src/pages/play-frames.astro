@@ -4,7 +4,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SportReel from '../components/SportReel.astro';
-import CourtLines from '../components/CourtLines.astro';
 import Lightbox from '../components/Lightbox.astro';
 import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
@@ -53,7 +52,7 @@ const credits = [
     <nav class="pf-index" aria-label="Sports">
       {sports.map((sport) => (
         <a class={`surface-${sport.slug}`} href={`#${sport.slug}`}>
-          <CourtLines sport={sport.slug} />
+          <Photo src={sport.tile.src} alt="" sizes="(max-width: 800px) 50vw, (max-width: 1100px) 33vw, 20vw" widths={[320, 480, 640, 800]} style={`object-position: ${sport.tile.focus}`} />
           <span>{sport.title}</span>
         </a>
       ))}

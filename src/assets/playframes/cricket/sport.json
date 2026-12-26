@@ -1,4 +1,6 @@
 {
   "title": "Cricket",
-  "order": 1
+  "order": 1,
+  "tile": "tamil-nadu-premier-league/01.jpg",
+  "tileFocus": "20% 40%"
 }

@@ -1,4 +1,6 @@
 {
   "title": "Volleyball",
-  "order": 4
+  "order": 4,
+  "tile": "cava-mens-volleyball-league/01.jpg",
+  "tileFocus": "45% 50%"
 }

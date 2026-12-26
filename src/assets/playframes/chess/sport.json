@@ -1,4 +1,6 @@
 {
   "title": "Chess",
-  "order": 6
+  "order": 6,
+  "tile": "global-chess-league/02.jpg",
+  "tileFocus": "60% 88%"
 }
