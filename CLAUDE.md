@@ -85,10 +85,8 @@ Studio: Frame OF Love, wedding photography & films, Coimbatore. Founder: Arjun A
 
 ## Open items / to confirm
 
-1. **Payment terms conflict**: Legal page (from PDF) says **20% advance / 70% wedding day / 10% album delivery**; the home
-   page Packages section (`paymentTerms` in `src/data/packages.ts`) still says 10% / 80% / 10%. Ask the user which is right.
-2. **Map link**: `MAPS` in `src/data/site.ts` is a Google Maps *search* for "Frame OF Love, Coimbatore". Replace with the
-   studio's exact share link when provided. (Legal address: 32, Kaliammal Colony, Kanuvai Road, Thudiyalur, Coimbatore 641034.)
+1. ~~Payment terms conflict~~ Fixed 2026-12-26: home page now matches the Legal page, 20% / 70% / 10%.
+2. ~~Map link~~ Fixed 2026-12-26: `MAPS` = https://maps.app.goo.gl/qWhPpYixXg9u3Bzh8 (studio's exact pin).
 3. Confirm Session 1 = Reception and Session 2 = Reception + Wedding for the price labels.
 4. Client albums not added yet — `src/assets/albums/` is empty except its README.
 5. All 2026-10-19/20 work is committed and pushed (latest: "Fix extra spaces and legal"). Check the live site and the

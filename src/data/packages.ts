@@ -80,8 +80,8 @@ export const packages: Package[] = [
 export const additionalServices = ['Additional Album', 'Drone Coverage', 'LED Wall Coverage'];
 
 export const paymentTerms = [
-  { value: '10%', detail: 'Advance — Date Booking Confirmation' },
-  { value: '80%', detail: 'On Wedding Day' },
+  { value: '20%', detail: 'Advance — Date Booking Confirmation' },
+  { value: '70%', detail: 'On Wedding Day' },
   { value: '10%', detail: 'At the time of Album Delivery' },
   { value: 'BOOKING', detail: 'Date is confirmed only after advance payment' },
 ];
