@@ -103,7 +103,8 @@ Studio: Frame OF Love, wedding photography & films, Coimbatore. Founder: Arjun A
 5. Play Frames, to confirm with Arjun: he may publish the league and team photos; `SPORTS_INSTAGRAM` in `site.ts`
    (instagram.com/play_frame, from his résumé) is right; the name of the motorsport event (shown as "Race weekend").
 6. Play Frames reels (7 files, 23 to 57 MB) are not on the site. Best route: upload to YouTube and link them.
-7. Home page hero: the white menu measures as low as 2:1 contrast over bright photos (target 4.5:1). Needs a darker top shade.
+7. Home page hero: menu contrast fixed 2026-12-26 with a top shade (`.hero::after`), 5.1:1 or better on all slides, 320 to 1920 px.
+   Still low: headline and small location line over the bright sky in slide 3 (horse), about 1.5 to 2:1, and partly in slide 4.
 8. All 2026-10-19/20 work is committed and pushed (latest: "Fix extra spaces and legal"). Check the live site and the
    Actions tab if anything looks off.
 

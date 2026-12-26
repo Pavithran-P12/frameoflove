@@ -219,6 +219,16 @@ footer .brand:hover { text-decoration: none; }
     linear-gradient(90deg, rgb(25 23 19 / 35%), transparent 75%);
 }
 
+/* Keeps the menu readable over bright photos on every slide. */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 240px;
+  background: linear-gradient(rgb(25 23 19 / 56%), rgb(25 23 19 / 50%) 72px, rgb(25 23 19 / 24%) 140px, transparent);
+}
+
 .hero-copy {
   position: relative;
   width: calc(100% - 2 * var(--page-inset));
