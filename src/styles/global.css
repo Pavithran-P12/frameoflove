@@ -234,8 +234,25 @@ footer .brand:hover { text-decoration: none; }
   width: calc(100% - 2 * var(--page-inset));
   max-width: 960px;
   margin-inline: var(--page-inset);
-  padding-block: clamp(12rem, 26svh, 20rem) 8rem;
+  --copy-top: clamp(12rem, 26svh, 20rem);
+  padding-block: var(--copy-top) 8rem;
 }
+
+/* Extra shade behind the headline, only while a slide marked with data-shade is showing. */
+.hero-copy::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--copy-top) - 9rem) auto 0 calc(var(--page-inset) * -1);
+  z-index: -1;
+  width: min(100vw, calc(var(--page-inset) + 1120px));
+  background: linear-gradient(90deg, rgb(25 23 19 / 56%) 74%, transparent);
+  -webkit-mask-image: linear-gradient(transparent, #000 8rem, #000 17rem, transparent 27rem);
+  mask-image: linear-gradient(transparent, #000 8rem, #000 17rem, transparent 27rem);
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+.hero:has([data-shade="soft"].is-active) .hero-copy::before { opacity: .75; }
+.hero:has([data-shade="strong"].is-active) .hero-copy::before { opacity: 1; }
 
 .eyebrow {
   margin: 0 0 24px;
@@ -1029,7 +1046,7 @@ html:has(.playframes) { scroll-padding-bottom: 104px; }
   .nav:not(.navigation-ready) nav a { font-size: 10px; }
 
   .hero { min-height: max(42rem, 100svh); }
-  .hero-copy { padding-block: clamp(18rem, 40svh, 26rem) 7rem; }
+  .hero-copy { --copy-top: clamp(18rem, 40svh, 26rem); padding-bottom: 7rem; }
   .hero h1 { font-size: clamp(3.5rem, 10vw, 5.5rem); }
   .hero h1 em { white-space: normal; }
   .hero-media img { object-position: var(--pos-m, var(--pos, 50% 40%)); }
@@ -1141,7 +1158,7 @@ html:has(.playframes) { scroll-padding-bottom: 104px; }
 
 @media (max-height: 500px) and (max-width: 800px) {
   .hero { min-height: 38rem; }
-  .hero-copy { padding-top: 10rem; }
+  .hero-copy { --copy-top: 10rem; }
   .nav.menu-open nav { justify-content: start; padding-block: 12px; }
   .nav.menu-open nav a { font-size: 20px; padding-block: 8px; }
 }

@@ -9,11 +9,12 @@ import hero4 from '../assets/photos/hero-4.jpeg';
 
 // Slides cross-fade in this order. `pos` / `posMobile` set the photo's focal point
 // (horizontal %, vertical %) so the couple stays in frame when the photo is cropped.
+// `shade` darkens behind the headline while that slide shows: 'strong' for bright skies, 'soft' for mixed light.
 const slides = [
   { src: hero1, alt: 'Couple sharing tea at a garden table framed by flowers and a tomato vine', pos: '75% 62%', posMobile: '75% 60%' },
   { src: hero2, alt: 'Groom kissing the bride on the forehead beside a laterite stone wall, framed by leaves', pos: '35% 62%', posMobile: '24% 62%' },
-  { src: hero3, alt: 'Couple standing in tall grass at golden hour beside a white horse', pos: '55% 62%', posMobile: '62% 62%' },
-  { src: hero4, alt: 'Bride and groom surrounded by loved ones during their wedding ceremony', pos: '50% 40%', posMobile: '50% 30%' },
+  { src: hero3, alt: 'Couple standing in tall grass at golden hour beside a white horse', pos: '55% 62%', posMobile: '62% 62%', shade: 'strong' },
+  { src: hero4, alt: 'Bride and groom surrounded by loved ones during their wedding ceremony', pos: '50% 40%', posMobile: '50% 30%', shade: 'soft' },
 ];
 ---
 
@@ -22,6 +23,7 @@ const slides = [
     {slides.map((slide, i) => (
       <Photo
         class={i === 0 ? 'is-active' : undefined}
+        data-shade={slide.shade}
         src={slide.src}
         alt={slide.alt}
         sizes="100vw"
