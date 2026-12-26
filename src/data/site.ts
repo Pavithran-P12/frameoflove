@@ -10,3 +10,6 @@ export const MAPS = 'https://maps.app.goo.gl/qWhPpYixXg9u3Bzh8';
 /** A WhatsApp chat link with a pre-filled message. */
 export const whatsapp = (text: string) =>
   `https://wa.me/${PHONE_INTL}?text=${encodeURIComponent(text)}`;
+
+// Play Frames: Arjun's sports photography page.
+export const SPORTS_INSTAGRAM = 'https://www.instagram.com/play_frame';

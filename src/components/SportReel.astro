@@ -1,0 +1,52 @@
+---
+// One sport on the Play Frames page: its name on the colour and lines of its playing surface,
+// then a single strip of photos at one height, each in its own shape (never cropped).
+import { getImage } from 'astro:assets';
+import CourtLines from './CourtLines.astro';
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import type { Sport } from '../data/playframes';
+
+interface Props {
+  sport: Sport;
+}
+
+const { sport } = Astro.props;
+const large = await Promise.all(
+  sport.photos.map(({ src }) => getImage({ src, width: Math.min(2000, src.width), format: 'webp', quality: 82 })),
+);
+const events = sport.events.map(({ title, detail }) => [title, detail].filter(Boolean).join(', '));
+const manyEvents = events.length > 1;
+// The widest photo sets the strip height on phones, so every photo fits the screen.
+const widest = Math.max(...sport.photos.map(({ src }) => src.width / src.height)).toFixed(4);
+const trackId = `${sport.slug}-track`;
+const titleId = `${sport.slug}-title`;
+---
+
+<section id={sport.slug} class={`sport surface-${sport.slug}`} tabindex="-1" aria-labelledby={titleId} data-carousel="free">
+  <CourtLines sport={sport.slug} />
+  <div class="sport-head">
+    <div>
+      <h2 id={titleId}>{sport.title}</h2>
+      {!manyEvents && <p>{events[0]}</p>}
+    </div>
+    <div class="carousel-buttons" hidden>
+      <button class="carousel-button" type="button" data-carousel-prev aria-label={`Previous ${sport.title} photos`} aria-controls={trackId}><span aria-hidden="true"><Icon name="left" /></span></button>
+      <button class="carousel-button" type="button" data-carousel-next aria-label={`Next ${sport.title} photos`} aria-controls={trackId}><span aria-hidden="true"><Icon name="right" /></span></button>
+    </div>
+  </div>
+  <ul class="sport-strip" style={`--widest:${widest}`} id={trackId} tabindex="0" aria-label={`${sport.title} photographs`} data-carousel-track>
+    {sport.photos.map((photo, i) => {
+      const ratio = photo.src.width / photo.src.height;
+      const opensEvent = manyEvents && photo.event !== sport.photos[i - 1]?.event;
+      return (
+        <li style={`--ratio:${ratio.toFixed(4)}`}>
+          <a href={large[i].src} data-lightbox={sport.slug} data-lightbox-title={photo.event}>
+            <Photo src={photo.src} alt={photo.alt} sizes={`(max-width: 800px) ${Math.min(88, Math.round((ratio * 88) / Math.max(Number(widest), 0.95)))}vw, ${Math.round(ratio * 520)}px`} widths={[480, 800, 1200, 1600]} />
+          </a>
+          {opensEvent && <p>{photo.event}</p>}
+        </li>
+      );
+    })}
+  </ul>
+</section>

@@ -1,0 +1,49 @@
+---
+// The line markings of each sport's playing surface, seen from above. Drawn to scale where
+// the sport has a rulebook: creases, shooting circle, service boxes, attack lines, grid boxes.
+interface Props {
+  sport: string;
+}
+const { sport } = Astro.props;
+const grid = Array.from({ length: 8 }, (_, i) => ({ x: 30 + i * 74, y: i % 2 ? 228 : 92 }));
+const squares = Array.from({ length: 96 }, (_, i) => ({ x: (i % 12) * 50, y: Math.floor(i / 12) * 50 })).filter(
+  ({ x, y }) => (x + y) % 100 === 0,
+);
+---
+
+<svg class="court-lines" viewBox="0 0 600 400" preserveAspectRatio={sport === 'cricket' ? 'xMidYMin slice' : 'xMaxYMid slice'} aria-hidden="true" focusable="false">
+  {sport === 'cricket' && (
+    <Fragment>
+      <rect class="court-pitch" x="240" y="0" width="150" height="400" />
+      <path d="M225 86H405M250 26H380M250 0V86M380 0V86" />
+      <g class="court-solid"><circle cx="306" cy="26" r="3.5" /><circle cx="315" cy="26" r="3.5" /><circle cx="324" cy="26" r="3.5" /></g>
+    </Fragment>
+  )}
+  {sport === 'hockey' && (
+    <Fragment>
+      <path d="M560 0V400M560 19A161 161 0 0 0 399 180V220A161 161 0 0 0 560 381" />
+      <path stroke-dasharray="14 12" d="M560 -36A216 216 0 0 0 344 180V220A216 216 0 0 0 560 436" />
+      <circle class="court-solid" cx="489" cy="200" r="4" />
+    </Fragment>
+  )}
+  {sport === 'tennis' && <path d="M130 0V400M0 8H558V392H0M0 56H558M0 344H558M360 56V344M130 200H360M558 200H546" />}
+  {sport === 'volleyball' && (
+    <Fragment>
+      <path d="M0 29H560V371H0M218 29V371M332 29V371M104 29V371" />
+      <path stroke-dasharray="8 10" d="M332 29V-30M332 371V430M104 29V-30M104 371V430" />
+    </Fragment>
+  )}
+  {sport === 'motorsport' && grid.map(({ x, y }) => <path d={`M${x} ${y}H${x + 22}V${y + 84}H${x}`} />)}
+  {sport === 'chess' && <g class="court-squares">{squares.map(({ x, y }) => <rect x={x} y={y} width="50" height="50" />)}</g>}
+  {sport === 'endurance' && (
+    <Fragment>
+      <defs>
+        <pattern id="cargo-net" width="56" height="56" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+          <path d="M0 28H56M28 0V56" />
+          <circle class="court-solid" cx="28" cy="28" r="5" />
+        </pattern>
+      </defs>
+      <rect class="court-net" width="600" height="400" fill="url(#cargo-net)" />
+    </Fragment>
+  )}
+</svg>

@@ -23,6 +23,8 @@ Studio: Frame OF Love, wedding photography & films, Coimbatore. Founder: Arjun A
 | --- | --- |
 | Home page section order | `src/pages/index.astro` |
 | Gallery page (`/gallery`) | `src/pages/gallery.astro` + `src/components/AlbumReel.astro`, `Lightbox.astro` |
+| Play Frames page (`/play-frames`) | `src/pages/play-frames.astro` + `src/components/SportReel.astro`, `CourtLines.astro`, `src/data/playframes.ts` |
+| Sports photos | `src/assets/playframes/<sport>/<event>/` (README inside explains) |
 | Legal page (`/legal`) | `src/pages/legal.astro` + `src/data/legal.ts` |
 | Sections | `src/components/*.astro` (SiteHeader, Hero, Intro, Stories, Manifesto, Packages, FilmBreak, Films, About, Gallery, Contact, SiteFooter) |
 | Packages, prices, payment terms, add-ons | `src/data/packages.ts` |
@@ -49,7 +51,7 @@ Studio: Frame OF Love, wedding photography & films, Coimbatore. Founder: Arjun A
 ## Page-by-page state (2026-10-20)
 
 - **Header**: transparent logo (`logo.png` dark on cream scrolled header; `logo-light.png` cream version over photos/dark).
-  Menu: Stories, Packages, Films, Gallery, About, Contact, Legal (+ Enquire WhatsApp). Links use `/#section` so they work from any page.
+  Menu: Stories, Packages, Films, Gallery, Play Frames, About, Contact, Legal (+ Enquire WhatsApp). Links use `/#section` so they work from any page.
   Mobile menu items are small (20–24px serif), list starts at top.
 - **Hero**: 4-photo slideshow `hero-1..4` (garden tea, forehead kiss, horse at golden hour, ceremony). Per-slide focal points
   `pos` / `posMobile` in `Hero.astro` (tuned so couples stay in frame on phones: 75/24/62/50 %). Buttons: cream
@@ -71,6 +73,13 @@ Studio: Frame OF Love, wedding photography & films, Coimbatore. Founder: Arjun A
 - **Gallery page**: dark page; one two-row carousel per album folder; full-screen lightbox (arrows, swipe, keys). Empty state
   ("Albums are on their way") until folders are added. Album title from folder name (`maria-and-nithin` → "Maria & Nithin");
   optional `album.json` (title, location, date YYYY-MM, cover, order, film).
+- **Play Frames page** (added 2026-12-26): Arjun's sports photography. Each sport is a folder, each event a folder inside it;
+  optional `sport.json` / `event.json` set titles, order, place and alt text. Every sport section uses the colour and real
+  line markings of its playing surface (`.surface-*` in `global.css`, drawings in `CourtLines.astro`). Photos sit in one strip
+  at a shared height, never cropped, and open in the same lightbox. Headings use Archivo (loaded only on this page through
+  BaseLayout's `head` slot). WhatsApp buttons carry a sports message. No prices, no player names.
+  Source: Drive folder "Sports Photography" (392 photos, 7 reels). Credits come from Arjun's résumé in that folder.
+  The three "ChatGPT Image" files in Ruby CRICKET/Match photo are AI-made: never use them as his photography.
 - **Legal page**: Terms & Conditions (13 sections) + Privacy Policy (10 sections, effective 20 Oct 2026), copied word for word
   from the client's PDF (verified 1,518/1,518 words). Do not reword it; update `src/data/legal.ts` only from a new document.
 - **Footer**: light logo, "Terms & Privacy" link, Back to top, floating WhatsApp button, "Made with love by P12".
@@ -89,7 +98,10 @@ Studio: Frame OF Love, wedding photography & films, Coimbatore. Founder: Arjun A
 2. ~~Map link~~ Fixed 2026-12-26: `MAPS` = https://maps.app.goo.gl/qWhPpYixXg9u3Bzh8 (studio's exact pin).
 3. Confirm Session 1 = Reception and Session 2 = Reception + Wedding for the price labels.
 4. Client albums not added yet — `src/assets/albums/` is empty except its README.
-5. All 2026-10-19/20 work is committed and pushed (latest: "Fix extra spaces and legal"). Check the live site and the
+5. Play Frames, to confirm with Arjun: he may publish the league and team photos; `SPORTS_INSTAGRAM` in `site.ts`
+   (instagram.com/play_frame, from his résumé) is right; the name of the motorsport event (shown as "Race weekend").
+6. Play Frames reels (7 files, 23 to 57 MB) are not on the site. Best route: upload to YouTube and link them.
+7. All 2026-10-19/20 work is committed and pushed (latest: "Fix extra spaces and legal"). Check the live site and the
    Actions tab if anything looks off.
 
 ## Working notes for Claude
@@ -97,8 +109,7 @@ Studio: Frame OF Love, wedding photography & films, Coimbatore. Founder: Arjun A
 - The repo is on the user's Windows PC (OneDrive folder). The linked shell sees it at `~/mnt/frameoflove`.
   The folder is **case-insensitive** (rename `Hero-1.jpg` → `hero-1.jpg` via a temp name) and OneDrive can lag a moment
   after a rename before the new file is readable.
-- npm registry is blocked from Claude's environments, so `astro build` can't run there. Verify layout instead by
-  rendering a small HTML mock with the real `global.css` in Playwright (cloud workspace), and ask the user to run
-  `npm run dev` / `npm run build` locally.
+- Claude's cloud workspace can run `npm ci` and `npx astro build`, and screenshot the built site with Playwright. Google Fonts is
+  blocked there, so use local font copies for screenshots. Claude cannot push to GitHub; the user runs `git push`.
 - `.github/workflows/*` can't be written with the file-copy tool; write it through the shell.
 - User prefers short, direct updates; they test on their phone and send screenshots.

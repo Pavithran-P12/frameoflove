@@ -47,7 +47,7 @@ const infoModules = import.meta.glob<{ default: AlbumInfo }>('../assets/albums/*
 
 const parts = (path: string) => path.split('/');
 
-const titleFromFolder = (folder: string) =>
+export const titleFromFolder = (folder: string) =>
   folder
     .replace(/[-_]+/g, ' ')
     .replace(/\s+/g, ' ')
@@ -65,7 +65,7 @@ const slugify = (text: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '') || 'album';
 
-const byFileName = (a: AlbumPhoto, b: AlbumPhoto) =>
+export const byFileName = (a: { name: string }, b: { name: string }) =>
   a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' });
 
 export function getAlbums(): Album[] {

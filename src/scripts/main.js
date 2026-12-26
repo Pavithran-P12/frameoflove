@@ -73,7 +73,7 @@ if (header && menu && navigation) {
 }
 
 if ('IntersectionObserver' in window) {
-  const hero = document.querySelector('.hero, .page-hero');
+  const hero = document.querySelector('.hero, .page-hero, .pf-hero');
 
   if (header && hero) {
     header.classList.add('scroll-aware');
@@ -118,7 +118,7 @@ if ('IntersectionObserver' in window) {
   });
 }
 
-// Carousels (Films, and each album on the Gallery page): two rows that scroll sideways.
+// Carousels (Films, Gallery albums, Play Frames sports): rows that scroll sideways.
 // Arrow buttons step one column at a time; native swipe/scroll still works, and a thin
 // bar shows how far along the reel you are.
 document.querySelectorAll('[data-carousel]').forEach(root => {
@@ -132,6 +132,8 @@ document.querySelectorAll('[data-carousel]').forEach(root => {
   buttons.hidden = false;
 
   const step = () => {
+    // Photos of different widths (Play Frames) move by most of a screen instead of one tile.
+    if (root.dataset.carousel === 'free') return track.clientWidth * 0.75;
     const tile = track.firstElementChild;
     const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
     return tile ? tile.getBoundingClientRect().width + gap : track.clientWidth * 0.8;

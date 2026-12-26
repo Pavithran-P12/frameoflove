@@ -1,0 +1,86 @@
+---
+// Play Frames: the sports photography of Arjun AS, founder of Frame OF Love.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SportReel from '../components/SportReel.astro';
+import CourtLines from '../components/CourtLines.astro';
+import Lightbox from '../components/Lightbox.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import hero from '../assets/photos/playframes-hero.jpg';
+import portrait from '../assets/photos/founder-2.jpg';
+import { getSports } from '../data/playframes';
+import { SPORTS_INSTAGRAM, whatsapp } from '../data/site';
+
+const sports = getSports();
+const message = "Hi Arjun, I saw Play Frames and I'd like to ask about sports coverage.\nEvent:\nDate:\nVenue:";
+const enquire = whatsapp(message);
+
+const credits = [
+  { when: '2024 to now', who: 'Sportwalk Media', what: 'Lead photographer, cricket and other sports' },
+  { when: '2024 to 2025', who: 'Trichy Grand Cholas, TNPL', what: 'Official team content creator' },
+  { when: '2024', who: 'Tamil Nadu Cricket Association', what: 'Ranji Trophy photographer' },
+  { when: '2024', who: 'Tennis Premier League', what: 'Mumbai' },
+  { when: '2024', who: 'Lucknow Lions', what: 'Entertainers Cricket League' },
+  { when: '2024', who: 'The Yoddha Race', what: 'Kochi' },
+  { when: '2023', who: 'ITW Consulting', what: 'Brand photography, Tamil Nadu Premier League' },
+];
+---
+
+<BaseLayout
+  title="Play Frames: Sports Photography by Arjun AS, Frame OF Love"
+  description="Play Frames is the sports photography of Arjun AS: cricket, hockey, tennis, volleyball, motorsport, chess and endurance races, from Coimbatore, Tamil Nadu."
+>
+  <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" />
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <SiteHeader current="play-frames" />
+  <main id="main-content" class="playframes" tabindex="-1">
+    <section class="pf-hero">
+      <Photo src={hero} alt="Silhouette of a batsman raising his bat against a low golden sun" sizes="100vw" loading="eager" fetchpriority="high" />
+      <div class="pf-hero-copy">
+        <h1>Play Frames</h1>
+        <p>Sports photography by Arjun AS, founder of Frame OF Love.</p>
+        <div class="pf-actions">
+          <a class="pf-button" href={enquire} target="_blank" rel="noopener">Ask about sports coverage <Icon name="up-right" /></a>
+          <a class="pf-link" href={SPORTS_INSTAGRAM} target="_blank" rel="noopener">@play_frame on Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="pf-index" aria-label="Sports">
+      {sports.map((sport) => (
+        <a class={`surface-${sport.slug}`} href={`#${sport.slug}`}>
+          <CourtLines sport={sport.slug} />
+          <span>{sport.title}</span>
+        </a>
+      ))}
+    </nav>
+
+    {sports.map((sport) => <SportReel sport={sport} />)}
+
+    <section class="pf-about">
+      <Photo src={portrait} alt="Arjun AS walking a race track with his camera" sizes="(max-width: 800px) 100vw, 40vw" widths={[480, 800]} />
+      <div>
+        <h2>The photographer</h2>
+        <p>Arjun AS runs Frame OF Love, and also works as a sports content creator. For more than three years he has photographed leagues, teams and races, with Canon R5 and R6 cameras and lenses from 24 to 600 mm.</p>
+        <dl class="pf-credits">
+          {credits.map(({ when, who, what }) => (
+            <div><dt>{when}</dt><dd><strong>{who}</strong>{what}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="pf-cta">
+      <h2>Have a match, league or race coming up?</h2>
+      <p>Send Arjun the date, the venue and what you need covered.</p>
+      <div class="pf-actions">
+        <a class="pf-button" href={enquire} target="_blank" rel="noopener">Ask about sports coverage <Icon name="up-right" /></a>
+        <a class="pf-link" href="/gallery">See the wedding gallery</a>
+      </div>
+    </section>
+  </main>
+  <Lightbox />
+  <SiteFooter enquiry={message} />
+</BaseLayout>
